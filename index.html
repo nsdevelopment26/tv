@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TV NSD">
+<meta name="theme-color" content="#FFF4E4">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.json">
+<title>TV NSD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="peinture"></canvas>
+
+<header>
+  <div>
+    <h1>Télé<em>commande</em></h1>
+    <div id="etat"><i></i><span>Recherche de la TV…</span></div>
+  </div>
+  <button id="power" class="rond" aria-label="Allumer ou éteindre">
+    <svg viewBox="0 0 24 24"><path d="M12 3v8M6.3 6.6a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<section class="applis">
+  <button class="appli" data-app="RN1MCdNq8t.Netflix" data-logo="netflix" aria-label="Netflix"></button>
+  <button class="appli" data-app="evKhCgZelL.AmazonIgnitionLauncher2" data-logo="prime" aria-label="Prime Video"></button>
+  <button class="appli" data-app="9Ur5IzDKqV.TizenYouTube" data-logo="youtube" aria-label="YouTube"></button>
+</section>
+<section class="raccourcis">
+  <button class="pastille" data-app="NSDecran01.EcranNSD" style="--c:#FF4F1F"><b>A</b>Fond</button>
+  <button class="pastille" data-app="NSDaccue01.AccueilNSD" style="--c:#9EE6C8"><b>B</b>Accueil</button>
+  <button class="pastille" data-cle="KEY_HDMI1" style="--c:#CDB8FF"><b>1</b>HDMI 1</button>
+  <button class="pastille" data-cle="KEY_HDMI2" style="--c:#FFC531"><b>2</b>HDMI 2</button>
+</section>
+
+<section class="commandes">
+  <div class="croix">
+    <button class="fleche f-haut" data-cle="KEY_UP" data-repete aria-label="Haut"></button>
+    <button class="fleche f-gauche" data-cle="KEY_LEFT" data-repete aria-label="Gauche"></button>
+    <button class="ok" data-cle="KEY_ENTER">OK</button>
+    <button class="fleche f-droite" data-cle="KEY_RIGHT" data-repete aria-label="Droite"></button>
+    <button class="fleche f-bas" data-cle="KEY_DOWN" data-repete aria-label="Bas"></button>
+  </div>
+  <div class="volume">
+    <button data-cle="KEY_VOLUP" data-repete aria-label="Monter le son">+</button>
+    <span>VOL</span>
+    <button data-cle="KEY_VOLDOWN" data-repete aria-label="Baisser le son">−</button>
+  </div>
+</section>
+
+<section class="bas">
+  <button class="petit" data-cle="KEY_RETURN">↩ Retour</button>
+  <button class="petit" data-cle="KEY_PLAY">▶︎ ❚❚</button>
+  <button class="petit" data-cle="KEY_MUTE">Muet</button>
+  <button class="petit" data-cle="KEY_HOME">Home</button>
+</section>
+
+<footer><button id="reglages">Réglages</button></footer>
+<div id="message"></div>
+
+<script src="peinture.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Télécommande TV NSD (iPhone) : style des couvertures NSD, crème, encre, ombres dures. */
+@font-face { font-family: "Bricolage"; src: url("polices/BricolageGrotesque-800.ttf"); font-weight: 800; }
+@font-face { font-family: "Bricolage"; src: url("polices/BricolageGrotesque-700.ttf"); font-weight: 700; }
+@font-face { font-family: "Instrument"; src: url("polices/InstrumentSerif-Italic.ttf"); font-style: italic; }
+:root { --creme: #FFF4E4; --encre: #151515; --papier: #FFFDF8; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--creme); color: var(--encre); font-family: "Bricolage", sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+body { padding: 0 20px calc(18px + env(safe-area-inset-bottom)); max-width: 480px; margin: 0 auto; }
+canvas { display: block; margin: 0 -20px; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+
+/* boutons : bord d'encre et ombre dure, enfoncés au toucher */
+.appli, .pastille, .rond, .petit, .croix, .volume, .ok {
+  border: 3px solid var(--encre); box-shadow: 4px 5px 0 var(--encre); background: var(--papier);
+  transition: transform .08s, box-shadow .08s; }
+.appuye { transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--encre) !important; }
+
+header { display: flex; align-items: flex-end; justify-content: space-between; margin-top: -8px; }
+h1 { margin: 0; font-weight: 800; font-size: 38px; line-height: 1; letter-spacing: -.05em; }
+h1 em { font: italic 400 1.12em/1 "Instrument", serif; letter-spacing: -.01em; }
+#etat { margin-top: 8px; font-weight: 700; font-size: 14px; opacity: .7; display: flex; align-items: center; gap: 7px; }
+#etat i { width: 10px; height: 10px; border-radius: 50%; background: #bbb; border: 2px solid var(--encre); }
+#etat.allumee i { background: #3ccf7a; } #etat.eteinte i { background: #FF4F1F; }
+.rond { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: #FF4F1F; flex: none; }
+.rond svg { width: 32px; height: 32px; }
+.rond.eteinte { background: #9EE6C8; }
+
+section { margin-top: 20px; }
+.applis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.appli { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; }
+.appli svg { display: block; width: 100%; height: 100%; }
+.raccourcis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.pastille { border-radius: 16px; padding: 10px 2px 9px; font-weight: 700; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pastille b { width: 34px; height: 34px; border-radius: 10px; border: 3px solid var(--encre); background: var(--c);
+  display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+.pastille.active { background: var(--c); }
+.pastille.active b { background: var(--creme); }
+
+.commandes { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.croix { position: relative; width: 224px; height: 224px; border-radius: 50%; flex: none; }
+.croix .ok { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%;
+  background: #FFC531; font-weight: 800; font-size: 26px; letter-spacing: -.03em; box-shadow: 3px 4px 0 var(--encre); }
+.fleche { position: absolute; width: 62px; height: 62px; border-radius: 50%; }
+.fleche::before { content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -9px 0 0 -9px;
+  border: 9px solid transparent; }
+.fleche.appuye { background: rgba(21,21,21,.08); }
+.f-haut { left: 50%; top: 4px; margin-left: -31px; } .f-haut::before { border-bottom: 13px solid var(--encre); margin-top: -15px; }
+.f-bas { left: 50%; bottom: 4px; margin-left: -31px; } .f-bas::before { border-top: 13px solid var(--encre); margin-top: -3px; }
+.f-gauche { top: 50%; left: 4px; margin-top: -31px; } .f-gauche::before { border-right: 13px solid var(--encre); margin-left: -15px; }
+.f-droite { top: 50%; right: 4px; margin-top: -31px; } .f-droite::before { border-left: 13px solid var(--encre); margin-left: -3px; }
+
+
+.volume { width: 76px; border-radius: 40px; display: flex; flex-direction: column; align-items: center; padding: 6px 0; background: #CDB8FF; }
+.volume button { width: 64px; height: 76px; font-weight: 800; font-size: 40px; line-height: 1; border-radius: 34px; }
+.volume button.appuye { background: rgba(21,21,21,.1); }
+.volume span { font-weight: 800; font-size: 12px; letter-spacing: .14em; }
+
+section.bas { margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.petit { border-radius: 14px; padding: 13px 0; font-weight: 700; font-size: 14px; }
+
+footer { text-align: center; margin-top: 22px; }
+#reglages { font-weight: 700; font-size: 13px; opacity: .45; text-decoration: underline; }
+#message { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: var(--encre); color: var(--creme); font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 12px;
+  display: none; white-space: nowrap; z-index: 5; }
+.hors-ligne .applis, .hors-ligne .raccourcis, .hors-ligne .commandes, .hors-ligne section.bas { opacity: .4; }
