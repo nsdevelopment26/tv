@@ -6,7 +6,10 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--creme); color: var(--encre); font-family: "Bricolage", sans-serif;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
-body { padding: 0 20px calc(18px + env(safe-area-inset-bottom)); max-width: 480px; margin: 0 auto; }
+/* plein écran : la peinture passe sous la barre d'état, le reste se répartit sur toute la hauteur */
+body { padding: 0 20px calc(14px + env(safe-area-inset-bottom)); max-width: 480px; margin: 0 auto;
+  min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 18px; padding-top: 16px; }
 canvas { display: block; margin: 0 -20px; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
 
@@ -26,7 +29,6 @@ h1 em { font: italic 400 1.12em/1 "Instrument", serif; letter-spacing: -.01em; }
 .rond svg { width: 32px; height: 32px; }
 .rond.eteinte { background: #9EE6C8; }
 
-section { margin-top: 20px; }
 .applis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .appli { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; }
 .appli svg { display: block; width: 100%; height: 100%; }
@@ -38,7 +40,7 @@ section { margin-top: 20px; }
 .pastille.active b { background: var(--creme); }
 
 .commandes { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.croix { position: relative; width: 224px; height: 224px; border-radius: 50%; flex: none; }
+.croix { position: relative; width: clamp(210px, 29vh, 248px); height: clamp(210px, 29vh, 248px); border-radius: 50%; flex: none; }
 .croix .ok { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%;
   background: #FFC531; font-weight: 800; font-size: 26px; letter-spacing: -.03em; box-shadow: 3px 4px 0 var(--encre); }
 .fleche { position: absolute; width: 62px; height: 62px; border-radius: 50%; }
@@ -56,10 +58,10 @@ section { margin-top: 20px; }
 .volume button.appuye { background: rgba(21,21,21,.1); }
 .volume span { font-weight: 800; font-size: 12px; letter-spacing: .14em; }
 
-section.bas { margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+section.bas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .petit { border-radius: 14px; padding: 13px 0; font-weight: 700; font-size: 14px; }
 
-footer { text-align: center; margin-top: 22px; }
+footer { text-align: center; }
 #reglages { font-weight: 700; font-size: 13px; opacity: .45; text-decoration: underline; }
 #message { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: var(--encre); color: var(--creme); font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 12px;
