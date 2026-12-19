@@ -5,7 +5,9 @@
    Allumer : la TV éteinte n'écoute plus le réseau ; le relais du Mac (relais.mjs) envoie le signal de réveil. */
 (function () {
   "use strict";
-  var IP = localStorage.getItem("tv-ip") || "192.168.40.195";
+  // 19/12/2026 : TV passée du câble au wifi, nouvelle adresse (l'ancienne .195 enregistrée sur le téléphone est remplacée)
+  var IP = localStorage.getItem("tv-ip");
+  if (!IP || IP === "192.168.40.195") { IP = "192.168.40.134"; localStorage.setItem("tv-ip", IP); }
   var NOM = btoa("NSD Telecommande");
   // relais du Mac (réveil de la TV) : la page elle-même s'il la sert, sinon le Mac par son nom Bonjour
   var RELAIS = location.port === "8045" ? "" : (localStorage.getItem("relais") || "http://MacBook-Air.local:8045");
